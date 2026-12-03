@@ -22,7 +22,17 @@ st.markdown(
     """
     <style>
       #MainMenu, footer, header[data-testid="stHeader"] {display: none;}
-      .block-container {padding: 0 !important; max-width: 100% !important;}
+      .block-container, [data-testid="stMainBlockContainer"] {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      iframe {
+        display: block;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        border: none !important;
+      }
     </style>
     """,
     unsafe_allow_html=True,

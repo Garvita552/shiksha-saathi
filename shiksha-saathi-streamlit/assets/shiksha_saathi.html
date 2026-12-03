@@ -168,7 +168,7 @@ function toast(m){const e=document.getElementById('tt');e.textContent=m;e.style.
 function say(x){if(!('speechSynthesis' in window)){toast(i()?'इस फ़ोन पर आवाज़ सुविधा उपलब्ध नहीं है।':'Voice reading is not available on this device.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=i()?'hi-IN':'en-IN';u.rate=.9;speechSynthesis.speak(u)}
 function listen(){const e=document.querySelector('.sl')||app;say(e.innerText.replace(/[🔊⏹▶]/g,'').slice(0,2500))}
 function stopS(){if('speechSynthesis' in window)speechSynthesis.cancel()}
-function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast(i()?'बोलकर खोजना इस ब्राउज़र में उपलब्ध नहीं है। Chrome आज़माएँ।':'Voice search is not available in this browser. Try Chrome.');return}const r=new R();r.lang=i()?'hi-IN':'en-IN';r.onresult=e=>{location.hash='search-'+encodeURIComponent(e.results[0][0].transcript)};r.onerror=()=>toast(i()?'आवाज़ समझ नहीं आई। फिर कोशिश करें।':'Could not hear you. Please try again.');toast(i()?'बोलिए…':'Listening…');r.start()}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast(i()?'बोलकर खोजना इस ब्राउज़र में उपलब्ध नहीं है। Chrome आज़माएँ।':'Voice search is not available in this browser. Try Chrome.');return}const r=new R();r.lang=i()?'hi-IN':'en-IN';r.onresult=e=>{navigate('search-'+encodeURIComponent(e.results[0][0].transcript))};r.onerror=()=>toast(i()?'आवाज़ समझ नहीं आई। फिर कोशिश करें।':'Could not hear you. Please try again.');toast(i()?'बोलिए…':'Listening…');r.start()}
 function go(n){sl=Math.max(0,Math.min(cur().length-1,n));render()}
 function slides(){
 if(dk<0)return`${back()}<h1>${t(T.cards.slides)}</h1><p class="sub">${i()?'वह विषय चुनें जो आप सीखना चाहते हैं:':'Choose the topic you want to learn:'}</p><div class="grid">${DECKS.map((d,n)=>`<button class="tile" style="text-align:left;font:inherit;cursor:pointer;color:inherit" onclick="pick(${n})"><div class="ic" aria-hidden="true">${d.e}</div><h3>${esc(t(d.t))}</h3><div class="sub">${esc(t(d.d))}</div></button>`).join('')}</div>`;
@@ -181,7 +181,7 @@ function saveD(){try{localStorage.setItem('ss-docs',JSON.stringify([...document.
 function roadmap(){const r=(a,b)=>`<div class="road">${a.map(x=>`<div>${esc(x)}</div>`).join('<b>→</b>')}</div>`;return`<h2>${i()?'रास्तों का नक्शा':'Pathway map'}</h2><div class="box"><div class="road"><div><b>10</b> ${i()?'10वीं':'Class 10'}</div><b>→</b><div>${i()?'विज्ञान':'Science'}</div><div>${i()?'कॉमर्स':'Commerce'}</div><div>${i()?'कला':'Arts'}</div><div>${i()?'डिप्लोमा':'Diploma'}</div><div>ITI</div></div><div class="road"><div><b>12</b> ${i()?'12वीं':'Class 12'}</div><b>→</b><div>B.Tech / MBBS / B.Sc / BCA</div><div>B.Com / BBA / CA</div><div>BA / ${i()?'कानून':'Law'} / ${i()?'शिक्षण':'Teaching'}</div><div>${i()?'नौकरी / कौशल':'Job / skills'}</div></div></div>`}
 function bar(h){if(h=='slides')return'';const k=h.startsWith('search')?'home':h,m=encodeURIComponent((i()?'शिक्षा साथी – शिक्षा, छात्रवृत्ति और करियर की जानकारी: ':'Shiksha Saathi – education, scholarships and career info: ')+APP_URL);return`<div class="box bar"><b>${i()?'सुनें, देखें, भेजें':'Listen, watch, share'}</b><button class="btn alt" onclick="listen()">🔊 ${i()?'सुनें':'Listen'}</button><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(VQ[k]||VQ.home)}">▶ ${i()?'वीडियो देखें':'Watch videos'}</a><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${m}">WhatsApp</a><a class="btn alt" href="sms:?&body=${m}">SMS</a></div>`}
 function navUp(h){const n=[['home','🏠',['Home','होम']],['career','🧭',['Career','करियर']],['scholar','🎓',['Scholarship','छात्रवृत्ति']],['slides','🖼️',['Learn','सीखें']],['safety','🔒',['Safety','सुरक्षा']]];document.getElementById('nav').innerHTML=n.map(x=>`<a href="#${x[0]}" ${x[0]==h||(h=='courses'&&x[0]=='career')?'aria-current="page"':''}><span aria-hidden="true">${x[1]}</span>${t(x[2])}</a>`).join('')}
-addEventListener('keydown',e=>{if(location.hash=='#slides'&&!/INPUT|SELECT/.test(e.target.tagName)){if(e.key=='ArrowRight')go(sl+1);if(e.key=='ArrowLeft')go(sl-1)}});
+addEventListener('keydown',e=>{if(route=='slides'&&!/INPUT|SELECT/.test(e.target.tagName)){if(e.key=='ArrowRight')go(sl+1);if(e.key=='ArrowLeft')go(sl-1)}});
 const i=x=>L=='en'?0:1;
 const t=a=>a[i()];
 const app=document.getElementById('app');
@@ -191,18 +191,20 @@ const back=()=>`<a class="back" href="#home">${t(T.back)}</a>`;
 const ver=()=>'';
 const disc=()=>'';
 function home(){const c=T.cards;return`<h1>${t(T.wel)}</h1><p class="sub">${t(T.sub)}</p>
-<form class="search" onsubmit="event.preventDefault();location.hash='search-'+encodeURIComponent(document.getElementById('sq').value)"><input id="sq" type="search" list="sg" placeholder="${t(T.q)}" aria-label="${t(T.q)}"><datalist id="sg"><option value="scholarship"><option value="NEET"><option value="B.Tech"><option value="free"><option value="DigiLocker"></datalist><button class="btn">${t(T.go)}</button></form>
+<form class="search" onsubmit="event.preventDefault();navigate('search-'+encodeURIComponent(document.getElementById('sq').value))"><input id="sq" type="search" list="sg" placeholder="${t(T.q)}" aria-label="${t(T.q)}"><datalist id="sg"><option value="scholarship"><option value="NEET"><option value="B.Tech"><option value="free"><option value="DigiLocker"></datalist><button class="btn">${t(T.go)}</button></form>
 <div class="grid">${['slides','career','scholar','res','courses','schemes','safety','docs','quiz','parents'].map(k=>`<a class="tile" href="#${k}"><div class="ic" aria-hidden="true">${c[k][2]}</div><h3>${t(c[k])}</h3><div class="sub">${t([c[k][3],c[k][4]])}</div></a>`).join('')}</div>
 <h2>${i()?'नया क्या है':'What\'s new'}</h2><p class="box">${i()?'अब विषय चुनकर छोटी स्लाइड्स से सीखें: छात्रवृत्ति, मुफ्त पढ़ाई, कौशल, परीक्षा की तैयारी और ऑनलाइन सुरक्षा।':'New: pick a topic and learn with short slides – scholarships, free learning, skills, exam prep and online safety.'}</p>
 <h2>${i()?'हमारे बारे में':'About us'}</h2><p class="box">${i()?'यह प्रोजेक्ट आर्य कॉलेज ऑफ़ इंजीनियरिंग एंड IT, जयपुर के FEC20 सामुदायिक सहभागिता कोर्स के तहत कुकस गाँव के विद्यार्थियों के लिए बनाया गया है।':'This project is part of the FEC20 community engagement course at Arya College of Engineering & IT, Jaipur, made for students of Kukas Village.'}</p>
 <h2>${i()?'मदद':'Help'}</h2><p class="box">${i()?'कोई भी कार्ड दबाएँ। भाषा बदलने के लिए ऊपर हिन्दी / English बटन दबाएँ। सवाल हो तो अपने शिक्षक या टीम से पूछें।':'Tap any card. Use the English / हिन्दी buttons above to change language. For questions, ask your teacher or the project team.'}</p>${disc()}`}
 function explorer(){return`<h2>${i()?'अपने विकल्प जानें':'Explore your options'}</h2><div class="box">${Q.map((q,n)=>`<label for="q${n}">${t([q[0],q[1]])}</label><select id="q${n}">${q[2].map((o,k)=>`<option value="${k}">${esc(i()?q[3][k]:o)}</option>`).join('')}</select>`).join('')}<p><button class="btn" onclick="showExp()">${i()?'सुझाव देखें':'Show ideas'}</button></p><div id="exp" aria-live="polite"></div></div>`}
-function showExp(){const c=+q0.value,f=+q1.value,d=+q2.value;let a=[];
+function showExp(){const c = +document.getElementById('q0').value;
+const f = +document.getElementById('q1').value;
+const d = +document.getElementById('q2').value;let a=[];
 const m={0:["Science/Engineering: B.Tech, BCA, diploma in computer or electronics","विज्ञान/इंजीनियरिंग: B.Tech, BCA, कंप्यूटर या इलेक्ट्रॉनिक्स डिप्लोमा"],1:["Commerce: B.Com, BBA, CA/CS/CMA","कॉमर्स: B.Com, BBA, CA/CS/CMA"],2:["Arts/Humanities: BA, teaching, journalism, social work, design","कला/मानविकी: BA, शिक्षण, पत्रकारिता, समाज कार्य, डिज़ाइन"],3:["Government paths: SSC, banking, railway and NDA exam preparation along with a degree","सरकारी रास्ते: डिग्री के साथ SSC, बैंक, रेलवे और NDA की तैयारी"]};
 const m10={0:["Science stream, or Polytechnic diploma in computer/electronics, or ITI","विज्ञान स्ट्रीम, या कंप्यूटर/इलेक्ट्रॉनिक्स पॉलिटेक्निक डिप्लोमा, या ITI"],1:["Commerce stream","कॉमर्स स्ट्रीम"],2:["Arts/Humanities stream","कला/मानविकी स्ट्रीम"],3:["Arts or any stream, then start competitive exam preparation","कला या कोई भी स्ट्रीम, फिर प्रतियोगी परीक्षा की तैयारी"]};
 a.push(t((c?m:m10)[f]));
 a.push(i()?(d?'डिप्लोमा या स्किल कोर्स: जल्दी नौकरी की ओर ले जा सकता है, बाद में डिग्री भी संभव।':'डिग्री: लंबी पढ़ाई, ज़्यादा विकल्प।'):(d?'Diploma / skill course: can lead to work sooner, with degree options later.':'Degree: longer study, more options later.'));
-exp.innerHTML=`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+document.getElementById('exp').innerHTML =`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
 function career(){return`${back()}<h1>${t(T.cards.career)}</h1>${disc()}${roadmap()}<h2>${i()?'10वीं और 12वीं के बाद':'After Class 10 and 12'}</h2>${COURSES.map(c=>`<details><summary>${esc(t([c[0],c[1]]))}</summary><p>${esc(i()?c[3]:c[2])}</p></details>`).join('')}
 <h2>${i()?'सरकारी और प्रतियोगी परीक्षाएँ':'Government and entrance exams'}</h2>${EXAMS.map(e=>`<div class="box"><h3>${e[0]}</h3><p>${esc(i()?e[2]:e[1])}</p>${ext(e[3],t(T.visit))}</div>`).join('')}${explorer()}`}
 function scholar(){return`${back()}<h1>${t(T.cards.scholar)}</h1>${disc()}
@@ -215,7 +217,7 @@ function scholar(){return`${back()}<h1>${t(T.cards.scholar)}</h1>${disc()}
 function card(s){return`<div class="box"><h3>${esc(t([s[0],s[1]]))}</h3><p class="sub">${esc(s[2])}</p><p>${esc(i()?s[4]:s[3])}</p>${ext(s[5],t(T.visit))}</div>`}
 function chk(){const lv=document.getElementById('lv').value,st=document.getElementById('st').value;
 let r=SCH.filter(s=>s[6].includes(lv)&&(st=='raj'||s[0].indexOf('Rajasthan')<0));
-res.innerHTML=`<p>${i()?'ये पोर्टल आपके लिए उपयोगी हो सकते हैं:':'Portals that may suit you:'}</p>`+r.map(s=>`<div class="box"><h3>${esc(t([s[0],s[1]]))}</h3>${ext(s[5],t(T.visit))}</div>`).join('')}
+document.getElementById('res').innerHTML =`<p>${i()?'ये पोर्टल आपके लिए उपयोगी हो सकते हैं:':'Portals that may suit you:'}</p>`+r.map(s=>`<div class="box"><h3>${esc(t([s[0],s[1]]))}</h3>${ext(s[5],t(T.visit))}</div>`).join('')}
 function resources(){return`${back()}<h1>${t(T.cards.res)}</h1>${RES.map(r=>`<div class="box"><h3>${r[0]}</h3><p>${esc(i()?r[2]:r[1])}</p><p><span class="tag">${i()?'किसके लिए':'For'}: ${esc(i()?r[4]:r[3])}</span><span class="tag">${i()?'पढ़ना मुफ्त':'Free to use'}</span></p>${ext(r[5],t(T.visitL))}</div>`).join('')}`}
 function schemes(){return`${back()}<h1>${t(T.cards.schemes)}</h1>${disc()}<div class="box"><h3>${i()?'योजना और छात्रवृत्ति में अंतर':'Scheme vs scholarship'}</h3><p>${i()?'छात्रवृत्ति विद्यार्थी को पढ़ाई के लिए आर्थिक मदद देती है। शिक्षा योजना बड़ा कार्यक्रम है, जैसे डिजिटल सामग्री, मुफ्त किताबें या स्किल प्रशिक्षण।':'A scholarship gives a student money for studies. An education scheme is a wider programme, like digital content, free books or skill training.'}</p></div>${RES.filter(r=>/DIKSHA|SWAYAM|NCS|e-Pathshala/.test(r[0])).map(r=>`<div class="box"><h3>${r[0]}</h3><p>${esc(i()?r[2]:r[1])}</p>${ext(r[5],t(T.visit))}</div>`).join('')}${SCH.slice(0,2).map(card).join('')}`}
 function safety(){return`${back()}<h1>${t(T.cards.safety)}</h1><p class="note"><b>Stay Safe Online – ऑनलाइन सुरक्षित रहें:</b> ${i()?'OTP, पासवर्ड या बैंक जानकारी किसी को न दें। कोई सरकारी योजना पैसे लेकर आवेदन नहीं करवाती।':'Never share OTPs, passwords or bank details. Do not pay anyone to apply for a scholarship on official portals.'}</p>${SAFE.map(s=>`<details><summary>${esc(t([s[0],s[1]]))}</summary><ol>${s[i()?3:2].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}`}
@@ -224,14 +226,17 @@ function search(q){q=q.toLowerCase();const hits=[];const add=(n,tx,h)=>{if((n+' 
 COURSES.forEach(c=>add(t([c[0],c[1]]),i()?c[3]:c[2],'career'));EXAMS.forEach(e=>add(e[0],i()?e[2]:e[1],'career'));SCH.forEach(s=>add(t([s[0],s[1]]),i()?s[4]:s[3],'scholar'));RES.forEach(r=>add(r[0],i()?r[2]:r[1],'res'));SAFE.forEach(s=>add(t([s[0],s[1]]),'','safety'));
 if(/scholar|छात्र/.test(q))hits.push(`<a class="tile" href="#scholar"><h3>${t(T.cards.scholar)}</h3></a>`);
 return`${back()}<h1>“${esc(q)}”</h1>${hits.length?`<div class="grid">${hits.join('')}</div>`:`<p class="box">${t(T.none)}</p>`}`}
-function render(){const h=decodeURIComponent(location.hash.slice(1)||'home');let v;
+let route=(()=>{try{return decodeURIComponent(location.hash.slice(1)||'home')}catch(e){return'home'}})();
+function navigate(target){let h='home';try{h=decodeURIComponent((target||'home').replace(/^#/,''))||'home'}catch(e){h=(target||'home').replace(/^#/,'')||'home'}route=h;try{history.replaceState(null,'','#'+encodeURIComponent(route))}catch(e){}render()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();navigate(a.getAttribute('href').slice(1))});
+function render(){const h=route||'home';let v;
 if(h.startsWith('search-'))v=search(h.slice(7));else v=({home,career,scholar,res:resources,courses:career,schemes,safety,parents,slides,quiz,docs})[h]?.()||home();
 app.innerHTML=v+bar(h);navUp(h);document.documentElement.lang=i()?'hi':'en';
 document.getElementById('b-en').setAttribute('aria-pressed',!i());document.getElementById('b-hi').setAttribute('aria-pressed',!!i());
 document.getElementById('foot').innerHTML=`<p>${t(T.tag)}</p>`;window.scrollTo(0,0)}
 function setL(l){L=l;try{localStorage.setItem('ss-lang',l)}catch(e){}render()}
 document.getElementById('b-en').onclick=()=>setL('en');document.getElementById('b-hi').onclick=()=>setL('hi');
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>{try{const h=decodeURIComponent(location.hash.slice(1)||'');if(h&&h!==route){route=h;render()}}catch(e){}});
 function net(){const o=document.getElementById('off');o.textContent=t(T.off);o.style.display=navigator.onLine?'none':'block'}
 addEventListener('online',net);addEventListener('offline',net);net();render();
 </script></body></html>

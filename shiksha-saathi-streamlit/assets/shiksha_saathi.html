@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Shiksha Saathi – शिक्षा साथी</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f8;--card:#fff;--ink:#14304a;--mute:#4b6176;--teal:#0b7a75;--gold:#f0a500;--line:#cfdde3;--warn:#fff3d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c27;--card:#172a38;--ink:#e8f1f5;--mute:#a9bfcc;--teal:#4fd1c5;--line:#2c4455;--warn:#3a3118}}
+:root[data-theme="dark"]{--bg:#0f1c27;--card:#172a38;--ink:#e8f1f5;--mute:#a9bfcc;--teal:#4fd1c5;--line:#2c4455;--warn:#3a3118}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Hind,system-ui,sans-serif}
+header{background:var(--teal);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:22px}
+.lang button{min-height:44px;padding:0 14px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b5f5b}.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0}
+main{max-width:980px;margin:auto;padding:16px}
+h1{font-size:30px;line-height:1.25;margin:.3em 0}h2{font-size:24px;margin:1em 0 .4em}h3{font-size:20px;margin:.2em 0}
+.sub{color:var(--mute)}
+.search{display:flex;gap:8px;margin:14px 0}input,select{font:inherit;min-height:48px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tile{display:block;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--gold);border-radius:10px;padding:14px;text-decoration:none;color:inherit;min-height:110px}
+.tile:hover,.tile:focus{border-color:var(--teal)}.tile .ic{font-size:30px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.note{background:var(--warn);border-left:6px solid var(--gold);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:16px}
+.btn{display:inline-block;min-height:48px;padding:10px 18px;background:var(--teal);color:#fff;border:0;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+a{color:var(--teal)}a:focus,button:focus,input:focus,select:focus,summary:focus{outline:3px solid var(--gold);outline-offset:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:4px 14px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tag{display:inline-block;font-size:14px;padding:1px 10px;border-radius:99px;background:var(--warn);margin:2px 4px 2px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.back{display:inline-block;margin:8px 0}
+#off{display:none;background:#b3261e;color:#fff;text-align:center;padding:6px}
+footer{text-align:center;color:var(--mute);font-size:15px;padding:20px 16px 30px}
+footer{padding-bottom:96px}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#nav a{flex:1;text-align:center;padding:6px 2px;text-decoration:none;color:var(--ink);font-size:13px;min-height:56px;border-top:4px solid transparent}
+#nav a span{display:block;font-size:22px}#nav a[aria-current]{color:var(--teal);font-weight:700;border-top-color:var(--gold)}
+.tools{display:flex;gap:6px}.tools button{min-width:44px;min-height:44px;border:2px solid #fff;border-radius:8px;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.sl{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:24px;min-height:340px;text-align:center}.sl .big{font-size:84px;line-height:1.2}.sl ul{text-align:left;font-size:20px;max-width:560px;margin:auto}
+.dots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin:3px}.dots .on{background:var(--teal)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar .btn{font-size:16px;min-height:44px;padding:6px 12px}.btn[disabled]{opacity:.4}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.road div{background:var(--card);border:2px solid var(--teal);border-radius:8px;padding:6px 10px;font-size:16px}.road b{color:var(--gold);font-size:22px}
+#tt{position:fixed;left:12px;right:12px;bottom:84px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;display:none;z-index:9}
+fieldset{border:1px solid var(--line);padding:10px 14px}fieldset label{font-weight:400;margin:6px 0}fieldset input{width:auto;min-height:0;margin-right:8px}
+</style></head><body>
+<div id="off" role="status"></div>
+<header><a href="#home" id="brand">Shiksha Saathi – शिक्षा साथी</a><div class="tools"><button onclick="listen()" aria-label="Read aloud / पढ़कर सुनाएँ">🔊</button><button onclick="stopS()" aria-label="Stop / रोकें">⏹</button><button onclick="mic()" aria-label="Voice search / बोलकर खोजें">🎤</button></div><div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">English</button><button id="b-hi" aria-pressed="false">हिन्दी</button></div></header>
+<main id="app"></main>
+<footer id="foot"></footer><div id="tt" role="status"></div><nav id="nav" aria-label="Main menu"></nav>
+<script>
+const APP_URL="__APP_URL__";
+let L='en';try{L=localStorage.getItem('ss-lang')||'en'}catch(e){}
+const T={
+tag:["Right Guidance, Better Education, Brighter Future.","सही मार्गदर्शन, बेहतर शिक्षा, उज्ज्वल भविष्य।"],
+wel:["Welcome to Shiksha Saathi!","शिक्षा साथी में आपका स्वागत है!"],
+sub:["Explore education, scholarships, career opportunities and free learning resources – all in one place.","शिक्षा, छात्रवृत्ति, करियर और मुफ्त पढ़ाई की जानकारी अब एक ही जगह!"],
+q:["What are you looking for?","आप क्या खोज रहे हैं?"],go:["Search","खोजें"],home:["Home","होम"],back:["← Back to home","← होम पर वापस"],
+none:["Nothing found. Try words like scholarship, NEET, B.Tech, free, safety.","कुछ नहीं मिला। छात्रवृत्ति, NEET, B.Tech, मुफ्त, सुरक्षा जैसे शब्द आज़माएँ।"],
+off:["You are offline. Showing saved pages.","आप ऑफ़लाइन हैं। सेव किए पेज दिखाए जा रहे हैं।"],
+visit:["Visit official website","आधिकारिक वेबसाइट खोलें"],visitL:["Visit Learning Platform","लर्निंग प्लेटफ़ॉर्म खोलें"],
+cards:{career:["Career Guidance","करियर मार्गदर्शन","🧭","Courses, exams and a quick guide to your options.","कोर्स, परीक्षाएँ और आपके विकल्पों की आसान जानकारी।"],
+scholar:["Find Scholarships","छात्रवृत्ति खोजें","🎓","Check which scholarship portals may suit you.","देखें कौन-सी छात्रवृत्ति आपके लिए सही हो सकती है।"],
+res:["Free Learning Resources","मुफ्त पढ़ाई की सामग्री","📚","Free courses, books and videos.","मुफ्त कोर्स, किताबें और वीडियो।"],
+courses:["Explore Courses","कोर्स की जानकारी देखें","🏫","What to study after Class 10 and 12.","10वीं और 12वीं के बाद क्या पढ़ें।"],
+schemes:["Government Schemes","सरकारी शिक्षा योजनाएँ","🏛️","Official portals and what they do.","आधिकारिक पोर्टल और उनका काम।"],
+safety:["Digital Literacy & Safety","डिजिटल साक्षरता और सुरक्षा","🔒","Use the internet safely for study.","पढ़ाई के लिए इंटरनेट सुरक्षित तरीके से चलाएँ।"],
+parents:["Parent Corner","अभिभावक कोना","👪","How to support your child's studies.","बच्चे की पढ़ाई में कैसे मदद करें।"]}};
+const COURSES=[
+["Science stream (Class 11–12)","विज्ञान (कक्षा 11–12)","After Class 10 · 2 years · Physics, Chemistry, Maths/Biology. Leads to engineering, medical, B.Sc and more.","10वीं के बाद · 2 साल · भौतिकी, रसायन, गणित/जीव विज्ञान। इंजीनियरिंग, मेडिकल, B.Sc आदि की ओर ले जाता है।"],
+["Commerce stream","वाणिज्य (कॉमर्स)","After Class 10 · 2 years · Accountancy, Business Studies, Economics. Leads to B.Com, BBA, CA, CS.","10वीं के बाद · 2 साल · लेखाशास्त्र, व्यापार अध्ययन, अर्थशास्त्र। B.Com, BBA, CA, CS की ओर।"],
+["Arts / Humanities stream","कला / मानविकी","After Class 10 · 2 years · History, Political Science, Geography etc. Leads to BA, law, journalism, teaching, civil services prep.","10वीं के बाद · 2 साल · इतिहास, राजनीति विज्ञान, भूगोल आदि। BA, कानून, पत्रकारिता, शिक्षण की ओर।"],
+["Polytechnic diploma","पॉलिटेक्निक डिप्लोमा","After Class 10 · usually 3 years · technical diploma (civil, mechanical, computer etc.). Can lead to a job or to B.Tech (lateral entry).","10वीं के बाद · आमतौर पर 3 साल · तकनीकी डिप्लोमा। नौकरी या B.Tech (लेटरल एंट्री) की ओर।"],
+["ITI courses","ITI कोर्स","After Class 8/10 depending on trade · 1–2 years · hands-on trades like electrician, fitter, COPA.","ट्रेड के अनुसार 8वीं/10वीं के बाद · 1–2 साल · इलेक्ट्रीशियन, फिटर, COPA जैसे व्यावहारिक ट्रेड।"],
+["B.Tech / B.E.","B.Tech / B.E.","After Class 12 (Physics, Chemistry, Maths) · 4 years · usually via JEE or state entrance exams.","12वीं (भौतिकी, रसायन, गणित) के बाद · 4 साल · आमतौर पर JEE या राज्य प्रवेश परीक्षा से।"],
+["MBBS / BDS / Nursing / Pharmacy","MBBS / BDS / नर्सिंग / फार्मेसी","After Class 12 with Biology. MBBS and BDS admissions are through NEET. Duration differs by course.","जीव विज्ञान के साथ 12वीं के बाद। MBBS और BDS में प्रवेश NEET से। अवधि कोर्स के अनुसार अलग।"],
+["B.Sc / BCA","B.Sc / BCA","After Class 12 · usually 3 years · subject rules differ by university. BCA is computer applications.","12वीं के बाद · आमतौर पर 3 साल · विषय नियम विश्वविद्यालय के अनुसार। BCA कंप्यूटर एप्लीकेशन है।"],
+["B.Com / BBA / CA / CS / CMA","B.Com / BBA / CA / CS / CMA","After Class 12 (any stream for most; commerce helps) · B.Com/BBA about 3 years · CA, CS, CMA are professional courses by their own institutes.","12वीं के बाद (अधिकतर किसी भी स्ट्रीम से) · B.Com/BBA लगभग 3 साल · CA, CS, CMA अपने संस्थानों के पेशेवर कोर्स हैं।"],
+["BA, Law, Journalism, Psychology, Social Work, Design, Teaching","BA, कानून, पत्रकारिता, मनोविज्ञान, समाज कार्य, डिज़ाइन, शिक्षण","After Class 12 · most accept any stream · integrated law is through CLAT and similar exams · design and some others have entrance tests.","12वीं के बाद · अधिकतर में कोई भी स्ट्रीम · इंटीग्रेटेड लॉ CLAT आदि से · डिज़ाइन में प्रवेश परीक्षा।"]];
+const EXAMS=[
+["JEE","Engineering entrance (NIT/IIT and others)","इंजीनियरिंग प्रवेश परीक्षा","https://jeemain.nta.nic.in"],
+["NEET","Medical entrance (MBBS, BDS etc.)","मेडिकल प्रवेश परीक्षा","https://neet.nta.nic.in"],
+["CUET","Central university admissions","केंद्रीय विश्वविद्यालय प्रवेश","https://cuet.nta.nic.in"],
+["CLAT","Law entrance","कानून प्रवेश परीक्षा","https://consortiumofnlus.ac.in"],
+["NDA","Defence (army, navy, air force) after Class 12","12वीं के बाद रक्षा सेवा","https://upsc.gov.in"],
+["SSC","Central government jobs","केंद्र सरकार की नौकरियाँ","https://ssc.gov.in"]];
+const SCH=[
+["Buddy4Study","Buddy4Study","Private platform","Lists many scholarships from governments, companies and trusts in one place.","सरकार, कंपनियों और ट्रस्ट की कई छात्रवृत्तियाँ एक जगह।","https://www.buddy4study.com",["school","college"]],
+["Vidyasaarathi","Vidyasaarathi","NSDL e-Governance platform","Scholarship platform with schemes from corporates and foundations.","कंपनियों और फाउंडेशनों की छात्रवृत्ति योजनाओं का प्लेटफ़ॉर्म।","https://www.vidyasaarathi.co.in",["college"]],
+["INSPIRE Scholarship","INSPIRE छात्रवृत्ति","Department of Science and Technology","Support for talented students who study basic and natural sciences.","बुनियादी और प्राकृतिक विज्ञान पढ़ने वाले प्रतिभाशाली विद्यार्थियों के लिए सहायता।","https://online-inspire.gov.in",["college"]],
+["National Scholarship Portal (NSP)","राष्ट्रीय छात्रवृत्ति पोर्टल (NSP)","Ministry of Education, Government of India","One place to apply for many central and some state scholarships (pre-matric, post-matric, merit and need based). Each scheme has its own rules.","कई केंद्रीय और कुछ राज्य छात्रवृत्तियों के लिए एक आवेदन पोर्टल। हर योजना के अपने नियम हैं।","https://scholarships.gov.in",["school","college"]],
+["Rajasthan scholarship portal (SJE)","राजस्थान छात्रवृत्ति पोर्टल (SJE)","Government of Rajasthan","State portal for scholarship schemes for Rajasthan students. Check the portal for schemes open to you.","राजस्थान के विद्यार्थियों के लिए राज्य की छात्रवृत्ति योजनाओं का पोर्टल। अपनी योजना पोर्टल पर देखें।","https://sje.rajasthan.gov.in",["school","college"]],
+["AICTE scholarship schemes","AICTE छात्रवृत्ति योजनाएँ","AICTE","Schemes for technical education students, such as Pragati (girls) and Saksham (students with disabilities). Check AICTE for current rules.","तकनीकी शिक्षा के विद्यार्थियों के लिए, जैसे प्रगति (छात्राएँ) और सक्षम (दिव्यांग विद्यार्थी)। वर्तमान नियम AICTE पर देखें।","https://www.aicte-india.org",["college"]]];
+const RES=[
+["SWAYAM Plus","Job-ready skill courses made with industry partners.","उद्योग के साथ बने रोज़गार-योग्य कौशल कोर्स।","Youth and college students","युवा और कॉलेज विद्यार्थी","https://swayam-plus.swayam2.ac.in"],
+["Skill India Digital","One place to find skill courses, training and certificates.","कौशल कोर्स, प्रशिक्षण और प्रमाणपत्र एक जगह।","Class 6 and above, youth","कक्षा 6 से ऊपर, युवा","https://www.skillindiadigital.gov.in"],
+["PM Internship portal","Internship opportunities for young people.","युवाओं के लिए इंटर्नशिप के अवसर।","Youth","युवा","https://pminternship.mca.gov.in"],
+["PM-Vidyalaxmi","Education loan scheme for students in eligible higher education institutions.","पात्र उच्च शिक्षा संस्थानों के विद्यार्थियों के लिए शिक्षा ऋण योजना।","College students","कॉलेज विद्यार्थी","https://www.pmvidyalaxmi.co.in"],
+["NIOS","National Institute of Open Schooling: study Class 10 or 12 through open schooling.","खुले विद्यालय से 10वीं या 12वीं की पढ़ाई।","Students who left school or need flexibility","जिन्होंने स्कूल छोड़ा या लचीलापन चाहिए","https://www.nios.ac.in"],
+["IGNOU","Distance and online degrees and certificates.","दूरस्थ और ऑनलाइन डिग्री व सर्टिफ़िकेट।","After Class 12, working students","12वीं के बाद, कार्यरत विद्यार्थी","https://www.ignou.ac.in"],
+["NCERT","Official textbooks and learning material.","आधिकारिक पाठ्यपुस्तकें और अध्ययन सामग्री।","Classes 1–12","कक्षा 1–12","https://ncert.nic.in"],
+["Cyber Crime Reporting Portal","Report online fraud and cyber crime (helpline 1930).","ऑनलाइन ठगी और साइबर अपराध की शिकायत (हेल्पलाइन 1930)।","Everyone","सभी","https://cybercrime.gov.in"],
+["SWAYAM","Free online courses from school to university level.","स्कूल से विश्वविद्यालय स्तर तक के मुफ्त ऑनलाइन कोर्स।","Class 11 to college","कक्षा 11 से कॉलेज","https://swayam.gov.in"],
+["NPTEL","Engineering and science video courses from IITs and IISc. Free to learn; certificate exam may have a fee.","IIT और IISc के इंजीनियरिंग व विज्ञान वीडियो कोर्स। पढ़ना मुफ्त; प्रमाणपत्र परीक्षा का शुल्क हो सकता है।","College / diploma","कॉलेज / डिप्लोमा","https://nptel.ac.in"],
+["DIKSHA","School learning content, textbooks and QR-code lessons.","स्कूल की पाठ्य सामग्री, किताबें और QR-कोड पाठ।","Classes 1–12","कक्षा 1–12","https://diksha.gov.in"],
+["e-Pathshala","NCERT textbooks and learning material.","NCERT की किताबें और पढ़ाई की सामग्री।","Classes 1–12","कक्षा 1–12","https://epathshala.nic.in"],
+["National Digital Library of India","Large free library of books, papers and videos.","किताबों, पेपर और वीडियो की बड़ी मुफ्त लाइब्रेरी।","All students","सभी विद्यार्थी","https://ndl.iitkgp.ac.in"],
+["Khan Academy","Free lessons in maths, science and more, with practice questions.","गणित, विज्ञान आदि के मुफ्त पाठ और अभ्यास प्रश्न।","School students","स्कूली विद्यार्थी","https://www.khanacademy.org"],
+["DigiLocker","Keep documents like marksheets safely on your phone (Government of India).","मार्कशीट जैसे दस्तावेज़ फ़ोन में सुरक्षित रखें (भारत सरकार)।","Everyone","सभी","https://www.digilocker.gov.in"],
+["National Career Service (NCS)","Government portal for jobs, career information and counselling.","नौकरी, करियर जानकारी और काउंसलिंग का सरकारी पोर्टल।","Youth","युवा","https://www.ncs.gov.in"]];
+const SAFE=[
+["Use your phone for study","पढ़ाई के लिए फ़ोन का उपयोग",["Open a browser (Chrome) and type the website name.","Install only apps from Play Store, from the official publisher.","Use a free video lesson, then note down key points on paper."],["ब्राउज़र (Chrome) खोलकर वेबसाइट का नाम लिखें।","केवल Play Store से और सही प्रकाशक का ऐप इंस्टॉल करें।","मुफ्त वीडियो देखें और मुख्य बातें कॉपी में लिखें।"]],
+["Create an email account","ईमेल अकाउंट बनाएँ",["Go to gmail.com and tap Create account.","Choose a simple name and a strong password.","Write the password in a safe place. Never share it."],["gmail.com खोलें और Create account दबाएँ।","सरल नाम और मज़बूत पासवर्ड चुनें।","पासवर्ड सुरक्षित जगह लिखें। किसी को न बताएँ।"]],
+["Use DigiLocker","DigiLocker इस्तेमाल करें",["Install the DigiLocker app or open digilocker.gov.in.","Sign in using your own mobile number.","Add marksheets from official issuers. Never share your OTP."],["DigiLocker ऐप इंस्टॉल करें या digilocker.gov.in खोलें।","अपने मोबाइल नंबर से साइन इन करें।","आधिकारिक स्रोत से मार्कशीट जोड़ें। OTP किसी को न बताएँ।"]],
+["Spot fake websites and messages","नकली वेबसाइट और मैसेज पहचानें",["Government sites end in .gov.in or .nic.in.","Be careful if a message asks for money to 'guarantee' a scholarship or seat.","Do not click unknown links. Open the official site yourself."],["सरकारी साइट आमतौर पर .gov.in या .nic.in पर खत्म होती हैं।","जो मैसेज छात्रवृत्ति या सीट 'पक्की' करने के लिए पैसे माँगे, उससे सावधान रहें।","अनजान लिंक न खोलें। आधिकारिक साइट खुद खोलें।"]]];
+const PAR=[["Keep your child learning","बच्चे की पढ़ाई जारी रखें","Talk about the next step after Class 10 and 12 early. Many free and low-cost options exist.","10वीं और 12वीं के बाद के अगले कदम पर जल्दी बात करें। कई मुफ्त और कम खर्च वाले विकल्प मौजूद हैं।"],
+["Know the scholarships","छात्रवृत्तियों की जानकारी रखें","Keep documents such as marksheets, income and caste certificates (if applicable) ready. Apply only on official portals and never pay an agent.","मार्कशीट, आय और जाति प्रमाणपत्र (यदि लागू हो) तैयार रखें। केवल आधिकारिक पोर्टल पर आवेदन करें, किसी एजेंट को पैसे न दें।"],
+["Find reliable information","भरोसेमंद जानकारी पाएँ","Use school teachers, the official portals in this app, and ask the college directly about fees and admission.","स्कूल शिक्षकों, इस ऐप के आधिकारिक पोर्टल और कॉलेज से सीधे फीस व प्रवेश की जानकारी लें।"]];
+const Q=[["Which class have you completed?","आपने कौन-सी कक्षा पूरी की है?",["Class 10","Class 12"],["10वीं","12वीं"]],
+["What interests you most?","आपको क्या सबसे ज़्यादा पसंद है?",["Technical / computers","Business / money","Creative / people / society","Government / defence"],["तकनीक / कंप्यूटर","व्यापार / पैसा","रचनात्मक / लोग / समाज","सरकारी / रक्षा"]],
+["What would you prefer?","आप क्या पसंद करेंगे?",["Degree","Diploma / skill course"],["डिग्री","डिप्लोमा / स्किल कोर्स"]]];
+const SUG={ "0-0-0":0};
+Object.assign(T.cards,{slides:["Learn by Topic","विषय से सीखें","🖼️","Pick a topic and learn with short slides.","विषय चुनें और छोटी स्लाइड्स से सीखें।"],quiz:["Test Yourself","अपनी जानकारी जाँचें","📝","A 5-question quiz with answers.","5 सवालों की क्विज़, जवाब सहित।"],docs:["Document Checklist","दस्तावेज़ चेकलिस्ट","✅","Tick the papers you have ready.","जो कागज़ तैयार हैं उन पर निशान लगाएँ।"]});
+const OV=[
+["🎓","Welcome","स्वागत","Education opens doors.|This guide shows free ways to learn, apply for scholarships and plan a career.|Read each slide or tap Listen.","शिक्षा से नए रास्ते खुलते हैं।|यह गाइड मुफ्त पढ़ाई, छात्रवृत्ति और करियर की योजना में मदद करती है।|हर स्लाइड पढ़ें या 'सुनें' दबाएँ।","#home"],
+["🧭","After Class 10","10वीं के बाद","Choose a stream: Science, Commerce or Arts.|Or choose a Polytechnic diploma or ITI for skills.|Pick by your interest and the subjects you enjoy.","स्ट्रीम चुनें: विज्ञान, कॉमर्स या कला।|या कौशल के लिए पॉलिटेक्निक डिप्लोमा या ITI चुनें।|अपनी रुचि और पसंदीदा विषयों के अनुसार चुनें।","#career"],
+["🏫","After Class 12","12वीं के बाद","Degrees like B.Tech, B.Sc, BCA, B.Com, BA and more.|Some need entrance exams: JEE, NEET, CUET, CLAT.|Check eligibility on the official website.","B.Tech, B.Sc, BCA, B.Com, BA जैसी डिग्रियाँ।|कुछ में प्रवेश परीक्षा: JEE, NEET, CUET, CLAT।|पात्रता आधिकारिक वेबसाइट पर जाँचें।","#career"],
+["💰","Scholarships","छात्रवृत्ति","Apply only on official portals like scholarships.gov.in.|Check eligibility, documents and last date.|Never pay an agent to apply.","केवल scholarships.gov.in जैसे आधिकारिक पोर्टल पर आवेदन करें।|पात्रता, दस्तावेज़ और अंतिम तारीख जाँचें।|आवेदन के लिए किसी एजेंट को पैसे न दें।","#scholar"],
+["📚","Free learning","मुफ्त पढ़ाई","SWAYAM and NPTEL for courses.|DIKSHA and e-Pathshala for school books.|Khan Academy and NDL for lessons and a library.","कोर्स के लिए SWAYAM और NPTEL।|स्कूल की किताबों के लिए DIKSHA और e-Pathshala।|पाठ और लाइब्रेरी के लिए Khan Academy और NDL।","#res"],
+["📄","Keep documents ready","दस्तावेज़ तैयार रखें","Marksheets and an ID proof.|Income or category certificate, only if the scheme asks.|Keep them safe, for example in DigiLocker.","मार्कशीट और पहचान पत्र।|आय या जाति प्रमाणपत्र, केवल योजना माँगे तो।|इन्हें सुरक्षित रखें, जैसे DigiLocker में।","#docs"],
+["🔒","Stay safe online","ऑनलाइन सुरक्षित रहें","Never share an OTP or password.|Official sites usually end in .gov.in or .nic.in.|Do not click unknown links.","OTP या पासवर्ड कभी साझा न करें।|आधिकारिक साइट आमतौर पर .gov.in या .nic.in पर खत्म होती हैं।|अनजान लिंक न खोलें।","#safety"],
+["🚀","Your next step","आपका अगला कदम","Pick one free resource and try it today.|Tell a friend or family member.|Test yourself with the quiz.","आज ही कोई एक मुफ्त साधन आज़माएँ।|किसी दोस्त या परिवार को बताएँ।|क्विज़ से अपनी जानकारी जाँचें।","#quiz"]];
+const QUIZ=[
+["Which website is most likely an official scholarship portal?","कौन-सी वेबसाइट आधिकारिक छात्रवृत्ति पोर्टल होने की सबसे ज़्यादा संभावना रखती है?",["free-scholarship-now.com","scholarships.gov.in","A WhatsApp link from a stranger"],["free-scholarship-now.com","scholarships.gov.in","अनजान व्यक्ति का WhatsApp लिंक"],1,"Government portals usually end in .gov.in or .nic.in.","सरकारी पोर्टल आमतौर पर .gov.in या .nic.in पर खत्म होते हैं।"],
+["Someone asks for your OTP to 'confirm' a scholarship. What do you do?","कोई छात्रवृत्ति 'पक्की' करने के लिए OTP माँगे तो आप क्या करेंगे?",["Share it","Never share it","Share it only with friends"],["बता दूँगा/दूँगी","कभी नहीं बताऊँगा/बताऊँगी","केवल दोस्तों को बताऊँगा/बताऊँगी"],1,"An OTP is private. Sharing it can let others access your accounts.","OTP निजी होता है। बताने से दूसरे आपके अकाउंट तक पहुँच सकते हैं।"],
+["Where can you find NCERT textbooks free online?","NCERT की किताबें मुफ्त ऑनलाइन कहाँ मिल सकती हैं?",["e-Pathshala","A paid agent","Only in shops"],["e-Pathshala","पैसे लेने वाला एजेंट","केवल दुकानों में"],0,"e-Pathshala and DIKSHA offer NCERT and school content.","e-Pathshala और DIKSHA पर NCERT व स्कूल की सामग्री मिलती है।"],
+["MBBS admission is generally through which exam?","MBBS में प्रवेश आमतौर पर किस परीक्षा से होता है?",["JEE","NEET","CLAT"],["JEE","NEET","CLAT"],1,"NEET is the medical entrance exam. Always confirm on the official site.","NEET मेडिकल प्रवेश परीक्षा है। हमेशा आधिकारिक साइट पर जाँचें।"],
+["Who decides final scholarship eligibility and approval?","छात्रवृत्ति की पात्रता और मंज़ूरी का अंतिम फैसला कौन करता है?",["This app","The relevant authority","An agent"],["यह ऐप","संबंधित विभाग","एजेंट"],1,"Apps like this only guide you. The authority decides.","ऐसे ऐप सिर्फ़ मार्गदर्शन करते हैं। फैसला विभाग करता है।"]];
+const DOCS=[["Previous class marksheet","पिछली कक्षा की मार्कशीट"],["ID proof of the student","विद्यार्थी का पहचान पत्र"],["Income certificate (if the scheme asks)","आय प्रमाणपत्र (यदि योजना माँगे)"],["Category certificate (if applicable)","श्रेणी प्रमाणपत्र (यदि लागू हो)"],["Bank passbook copy (as per scheme rules)","बैंक पासबुक की कॉपी (योजना के नियम अनुसार)"],["Passport-size photo","पासपोर्ट साइज़ फ़ोटो"],["School / college bonafide certificate","स्कूल / कॉलेज का बोनाफाइड प्रमाणपत्र"],["Mobile number you can access","आपका चालू मोबाइल नंबर"]];
+const VQ={home:'education guidance for students Hindi',career:'career guidance after 10th and 12th Hindi',courses:'courses after 12th Hindi',scholar:'National Scholarship Portal how to apply Hindi',res:'SWAYAM NPTEL DIKSHA how to use Hindi',schemes:'government education schemes students Hindi',safety:'online fraud safety for students Hindi',parents:'how parents can support child education Hindi',quiz:'scholarship apply steps Hindi',docs:'scholarship documents required Hindi'};
+let sl=0,dk=-1;
+const NSP=["National Scholarship Portal","https://scholarships.gov.in"];
+const DECKS=[
+{t:["Overview","पूरी झलक"],e:"🎓",d:["Everything in 8 quick slides.","8 छोटी स्लाइड्स में सब कुछ।"],s:OV,m:[NSP,["SWAYAM","https://swayam.gov.in"],["Skill India Digital","https://www.skillindiadigital.gov.in"]]},
+{t:["Scholarships","छात्रवृत्ति"],e:"💰",d:["What they are, where and how to apply.","क्या हैं, कहाँ और कैसे आवेदन करें।"],s:[
+["💰","What is a scholarship?","छात्रवृत्ति क्या है?","Money support for your studies that you do not repay.|Based on marks, family income, category or special needs.","पढ़ाई के लिए आर्थिक मदद जो लौटानी नहीं होती।|अंक, पारिवारिक आय, श्रेणी या विशेष ज़रूरत के आधार पर।","#scholar"],
+["🔎","Where to look","कहाँ खोजें","National Scholarship Portal covers many schemes.|Rajasthan students also use the state SJE portal.|Buddy4Study and Vidyasaarathi list private ones.","राष्ट्रीय छात्रवृत्ति पोर्टल पर कई योजनाएँ हैं।|राजस्थान के विद्यार्थी राज्य का SJE पोर्टल भी देखें।|Buddy4Study और Vidyasaarathi पर निजी छात्रवृत्तियाँ मिलती हैं।","#scholar"],
+["📝","How to apply","आवेदन कैसे करें","Register, fill the form and upload documents.|Submit before the last date.|Save the application receipt.","रजिस्टर करें, फ़ॉर्म भरें और दस्तावेज़ अपलोड करें।|अंतिम तारीख से पहले जमा करें।|आवेदन की रसीद सुरक्षित रखें।","#docs"]],
+m:[NSP,["Rajasthan SJE portal","https://sje.rajasthan.gov.in"],["Buddy4Study","https://www.buddy4study.com"],["Vidyasaarathi","https://www.vidyasaarathi.co.in"],["INSPIRE","https://online-inspire.gov.in"],["PM-Vidyalaxmi (loan)","https://www.pmvidyalaxmi.co.in"]]},
+{t:["Free learning","मुफ्त पढ़ाई"],e:"📚",d:["Free courses, books, TV and libraries.","मुफ्त कोर्स, किताबें, टीवी और लाइब्रेरी।"],s:[
+["💻","Online courses","ऑनलाइन कोर्स","SWAYAM: free courses from school to university.|NPTEL: courses from IITs.|SWAYAM Plus: job-ready skills.","SWAYAM: स्कूल से विश्वविद्यालय तक मुफ्त कोर्स।|NPTEL: IIT के कोर्स।|SWAYAM Plus: रोज़गार-योग्य कौशल।","#res"],
+["📖","School books and TV","स्कूल की किताबें और टीवी","DIKSHA and e-Pathshala have NCERT and state content.|SWAYAM Prabha has educational TV channels.","DIKSHA और e-Pathshala पर NCERT व राज्य की सामग्री है।|SWAYAM Prabha पर शैक्षिक टीवी चैनल हैं।","#res"],
+["🏛️","Libraries and videos","लाइब्रेरी और वीडियो","National Digital Library of India has free books.|Khan Academy and YouTube help you practise.","राष्ट्रीय डिजिटल लाइब्रेरी में मुफ्त किताबें हैं।|Khan Academy और YouTube से अभ्यास करें।","#res"]],
+m:[["SWAYAM","https://swayam.gov.in"],["SWAYAM Plus","https://swayam-plus.swayam2.ac.in"],["NPTEL","https://nptel.ac.in"],["DIKSHA","https://diksha.gov.in"],["e-Pathshala","https://epathshala.nic.in"],["NDLI","https://ndl.iitkgp.ac.in"],["NCERT","https://ncert.nic.in"]]},
+{t:["Skills and jobs","कौशल और नौकरी"],e:"🛠️",d:["Skill courses, jobs and internships.","कौशल कोर्स, नौकरी और इंटर्नशिप।"],s:[
+["🛠️","Learn a skill","कोई कौशल सीखें","Skill India Digital lists courses and certificates.|ITI and polytechnic teach hands-on trades.","Skill India Digital पर कोर्स और प्रमाणपत्र मिलते हैं।|ITI और पॉलिटेक्निक में व्यावहारिक ट्रेड सिखाए जाते हैं।","#res"],
+["💼","Jobs and internships","नौकरी और इंटर्नशिप","National Career Service lists jobs and career help.|PM Internship portal lists internships.","नेशनल करियर सर्विस पर नौकरियाँ और करियर सहायता है।|PM इंटर्नशिप पोर्टल पर इंटर्नशिप मिलती हैं।","#res"],
+["📄","Build your profile","अपनी प्रोफ़ाइल बनाएँ","Make a simple CV.|Learn basic computer and English.|Keep certificates in DigiLocker.","एक सरल CV बनाएँ।|बेसिक कंप्यूटर और अंग्रेज़ी सीखें।|प्रमाणपत्र DigiLocker में रखें।","#safety"]],
+m:[["Skill India Digital","https://www.skillindiadigital.gov.in"],["National Career Service","https://www.ncs.gov.in"],["PM Internship","https://pminternship.mca.gov.in"],["DigiLocker","https://www.digilocker.gov.in"]]},
+{t:["Study and exam tips","पढ़ाई और परीक्षा टिप्स"],e:"🧠",d:["Plan, prepare and keep learning.","योजना, तैयारी और निरंतर सीख।"],s:[
+["⏰","Plan your day","अपना दिन बनाएँ","Fix a daily study time.|Take short breaks to remember better.","रोज़ पढ़ाई का समय तय करें।|याद रखने के लिए छोटे ब्रेक लें।","#home"],
+["✏️","Prepare for exams","परीक्षा की तैयारी","Start with NCERT books.|Solve previous year papers.|Revise every week.","NCERT की किताबों से शुरू करें।|पिछले साल के पेपर हल करें।|हर हफ्ते दोहराएँ।","#career"],
+["🪜","Other routes","दूसरे रास्ते","NIOS offers open schooling.|IGNOU offers distance degrees.","NIOS खुले विद्यालय की सुविधा देता है।|IGNOU दूरस्थ डिग्री देता है।","#res"]],
+m:[["NTA exams","https://nta.ac.in"],["NIOS","https://www.nios.ac.in"],["IGNOU","https://www.ignou.ac.in"],["CBSE","https://www.cbse.gov.in"],["Rajasthan Board","https://rajeduboard.rajasthan.gov.in"]]},
+{t:["Online safety","ऑनलाइन सुरक्षा"],e:"🔒",d:["Spot fake sites and avoid scams.","नकली साइट पहचानें, ठगी से बचें।"],s:[
+["🕵️","Fake websites","नकली वेबसाइट","Check the address: official sites end in .gov.in or .nic.in.|Look for spelling mistakes.","पता देखें: आधिकारिक साइट .gov.in या .nic.in पर खत्म होती हैं।|वर्तनी की गलतियाँ देखें।","#safety"],
+["🙅","Never share","कभी साझा न करें","OTP, password and PIN.|No agent should take money to apply for a scholarship.","OTP, पासवर्ड और PIN।|छात्रवृत्ति आवेदन के लिए कोई एजेंट पैसे न ले।","#safety"],
+["☎️","If you are cheated","ठगी हो जाए तो","Tell your parents and teacher.|Report at cybercrime.gov.in or call 1930.","माता-पिता और शिक्षक को बताएँ।|cybercrime.gov.in पर शिकायत करें या 1930 पर कॉल करें।","#safety"]],
+m:[["Cyber Crime Portal","https://cybercrime.gov.in"],["DigiLocker","https://www.digilocker.gov.in"]]}];
+const cur=()=>DECKS[dk].s;
+function pick(n){dk=n;sl=0;render()}
+function toast(m){const e=document.getElementById('tt');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
+function say(x){if(!('speechSynthesis' in window)){toast(i()?'इस फ़ोन पर आवाज़ सुविधा उपलब्ध नहीं है।':'Voice reading is not available on this device.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=i()?'hi-IN':'en-IN';u.rate=.9;speechSynthesis.speak(u)}
+function listen(){const e=document.querySelector('.sl')||app;say(e.innerText.replace(/[🔊⏹▶]/g,'').slice(0,2500))}
+function stopS(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast(i()?'बोलकर खोजना इस ब्राउज़र में उपलब्ध नहीं है। Chrome आज़माएँ।':'Voice search is not available in this browser. Try Chrome.');return}const r=new R();r.lang=i()?'hi-IN':'en-IN';r.onresult=e=>{location.hash='search-'+encodeURIComponent(e.results[0][0].transcript)};r.onerror=()=>toast(i()?'आवाज़ समझ नहीं आई। फिर कोशिश करें।':'Could not hear you. Please try again.');toast(i()?'बोलिए…':'Listening…');r.start()}
+function go(n){sl=Math.max(0,Math.min(cur().length-1,n));render()}
+function slides(){
+if(dk<0)return`${back()}<h1>${t(T.cards.slides)}</h1><p class="sub">${i()?'वह विषय चुनें जो आप सीखना चाहते हैं:':'Choose the topic you want to learn:'}</p><div class="grid">${DECKS.map((d,n)=>`<button class="tile" style="text-align:left;font:inherit;cursor:pointer;color:inherit" onclick="pick(${n})"><div class="ic" aria-hidden="true">${d.e}</div><h3>${esc(t(d.t))}</h3><div class="sub">${esc(t(d.d))}</div></button>`).join('')}</div>`;
+const d=DECKS[dk],S=d.s,s=S[sl],b=(i()?s[4]:s[3]).split('|');
+return`<button class="btn alt" onclick="pick(-1)">${i()?'← सभी विषय':'← All topics'}</button><h1>${esc(t(d.t))}</h1><div class="sl" aria-live="polite"><div class="big" aria-hidden="true">${s[0]}</div><h2>${esc(t([s[1],s[2]]))}</h2><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="dots" style="text-align:center;margin:8px">${S.map((_,k)=>`<span class="${k==sl?'on':''}"></span>`).join('')}</div><div class="bar" style="justify-content:center"><button class="btn alt" onclick="go(sl-1)" ${sl?'':'disabled'}>${i()?'← पिछली':'← Previous'}</button><button class="btn alt" onclick="listen()">🔊 ${i()?'सुनें':'Listen'}</button><button class="btn" onclick="go(sl+1)" ${sl<S.length-1?'':'disabled'}>${i()?'अगली →':'Next →'}</button></div><p style="text-align:center"><a href="${s[5]}">${i()?'इस विषय का पूरा पेज खोलें':'Open the full page for this topic'}</a></p><h2>${i()?'और जानें':'Learn more'}</h2><div class="bar">${d.m.map(m=>`<a class="btn alt" target="_blank" rel="noopener noreferrer" href="${m[1]}">${esc(m[0])}</a>`).join('')}<a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(d.t[0]+' Hindi')}">▶ ${i()?'वीडियो':'Videos'}</a></div>`}
+function quiz(){return`${back()}<h1>${t(T.cards.quiz)}</h1>`+QUIZ.map((q,n)=>`<fieldset class="box"><legend><b>${n+1}. ${esc(i()?q[1]:q[0])}</b></legend>${(i()?q[3]:q[2]).map((o,k)=>`<label><input type="radio" name="q${n}" value="${k}">${esc(o)}</label>`).join('')}<p id="f${n}" aria-live="polite"></p></fieldset>`).join('')+`<p><button class="btn" onclick="chkQ()">${i()?'जवाब जाँचें':'Check answers'}</button></p><p id="qr" class="note" style="display:none"></p>`}
+function chkQ(){let s=0;QUIZ.forEach((q,n)=>{const c=document.querySelector(`input[name=q${n}]:checked`),f=document.getElementById('f'+n);if(!c){f.textContent=i()?'जवाब चुनें।':'Please choose an answer.';return}const ok=+c.value==q[4];if(ok)s++;f.textContent=(ok?(i()?'✅ सही। ':'✅ Correct. '):(i()?'❌ फिर सोचें। ':'❌ Not quite. '))+(i()?q[6]:q[5])});const r=document.getElementById('qr');r.style.display='block';r.textContent=(i()?'आपका स्कोर: ':'Your score: ')+s+'/'+QUIZ.length}
+function docs(){let sv=[];try{sv=JSON.parse(localStorage.getItem('ss-docs')||'[]')}catch(e){}return`${back()}<h1>${t(T.cards.docs)}</h1><div class="box">${DOCS.map((d,n)=>`<label><input type="checkbox" ${sv.includes(n)?'checked':''} onchange="saveD()" data-n="${n}"> ${esc(t(d))}</label>`).join('')}</div>`}
+function saveD(){try{localStorage.setItem('ss-docs',JSON.stringify([...document.querySelectorAll('input[data-n]:checked')].map(e=>+e.dataset.n)))}catch(e){}}
+function roadmap(){const r=(a,b)=>`<div class="road">${a.map(x=>`<div>${esc(x)}</div>`).join('<b>→</b>')}</div>`;return`<h2>${i()?'रास्तों का नक्शा':'Pathway map'}</h2><div class="box"><div class="road"><div><b>10</b> ${i()?'10वीं':'Class 10'}</div><b>→</b><div>${i()?'विज्ञान':'Science'}</div><div>${i()?'कॉमर्स':'Commerce'}</div><div>${i()?'कला':'Arts'}</div><div>${i()?'डिप्लोमा':'Diploma'}</div><div>ITI</div></div><div class="road"><div><b>12</b> ${i()?'12वीं':'Class 12'}</div><b>→</b><div>B.Tech / MBBS / B.Sc / BCA</div><div>B.Com / BBA / CA</div><div>BA / ${i()?'कानून':'Law'} / ${i()?'शिक्षण':'Teaching'}</div><div>${i()?'नौकरी / कौशल':'Job / skills'}</div></div></div>`}
+function bar(h){if(h=='slides')return'';const k=h.startsWith('search')?'home':h,m=encodeURIComponent((i()?'शिक्षा साथी – शिक्षा, छात्रवृत्ति और करियर की जानकारी: ':'Shiksha Saathi – education, scholarships and career info: ')+APP_URL);return`<div class="box bar"><b>${i()?'सुनें, देखें, भेजें':'Listen, watch, share'}</b><button class="btn alt" onclick="listen()">🔊 ${i()?'सुनें':'Listen'}</button><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(VQ[k]||VQ.home)}">▶ ${i()?'वीडियो देखें':'Watch videos'}</a><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${m}">WhatsApp</a><a class="btn alt" href="sms:?&body=${m}">SMS</a></div>`}
+function navUp(h){const n=[['home','🏠',['Home','होम']],['career','🧭',['Career','करियर']],['scholar','🎓',['Scholarship','छात्रवृत्ति']],['slides','🖼️',['Learn','सीखें']],['safety','🔒',['Safety','सुरक्षा']]];document.getElementById('nav').innerHTML=n.map(x=>`<a href="#${x[0]}" ${x[0]==h||(h=='courses'&&x[0]=='career')?'aria-current="page"':''}><span aria-hidden="true">${x[1]}</span>${t(x[2])}</a>`).join('')}
+addEventListener('keydown',e=>{if(location.hash=='#slides'&&!/INPUT|SELECT/.test(e.target.tagName)){if(e.key=='ArrowRight')go(sl+1);if(e.key=='ArrowLeft')go(sl-1)}});
+const i=x=>L=='en'?0:1;
+const t=a=>a[i()];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ext=(u,txt)=>`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
+const back=()=>`<a class="back" href="#home">${t(T.back)}</a>`;
+const ver=()=>'';
+const disc=()=>'';
+function home(){const c=T.cards;return`<h1>${t(T.wel)}</h1><p class="sub">${t(T.sub)}</p>
+<form class="search" onsubmit="event.preventDefault();location.hash='search-'+encodeURIComponent(document.getElementById('sq').value)"><input id="sq" type="search" list="sg" placeholder="${t(T.q)}" aria-label="${t(T.q)}"><datalist id="sg"><option value="scholarship"><option value="NEET"><option value="B.Tech"><option value="free"><option value="DigiLocker"></datalist><button class="btn">${t(T.go)}</button></form>
+<div class="grid">${['slides','career','scholar','res','courses','schemes','safety','docs','quiz','parents'].map(k=>`<a class="tile" href="#${k}"><div class="ic" aria-hidden="true">${c[k][2]}</div><h3>${t(c[k])}</h3><div class="sub">${t([c[k][3],c[k][4]])}</div></a>`).join('')}</div>
+<h2>${i()?'नया क्या है':'What\'s new'}</h2><p class="box">${i()?'अब विषय चुनकर छोटी स्लाइड्स से सीखें: छात्रवृत्ति, मुफ्त पढ़ाई, कौशल, परीक्षा की तैयारी और ऑनलाइन सुरक्षा।':'New: pick a topic and learn with short slides – scholarships, free learning, skills, exam prep and online safety.'}</p>
+<h2>${i()?'हमारे बारे में':'About us'}</h2><p class="box">${i()?'यह प्रोजेक्ट आर्य कॉलेज ऑफ़ इंजीनियरिंग एंड IT, जयपुर के FEC20 सामुदायिक सहभागिता कोर्स के तहत कुकस गाँव के विद्यार्थियों के लिए बनाया गया है।':'This project is part of the FEC20 community engagement course at Arya College of Engineering & IT, Jaipur, made for students of Kukas Village.'}</p>
+<h2>${i()?'मदद':'Help'}</h2><p class="box">${i()?'कोई भी कार्ड दबाएँ। भाषा बदलने के लिए ऊपर हिन्दी / English बटन दबाएँ। सवाल हो तो अपने शिक्षक या टीम से पूछें।':'Tap any card. Use the English / हिन्दी buttons above to change language. For questions, ask your teacher or the project team.'}</p>${disc()}`}
+function explorer(){return`<h2>${i()?'अपने विकल्प जानें':'Explore your options'}</h2><div class="box">${Q.map((q,n)=>`<label for="q${n}">${t([q[0],q[1]])}</label><select id="q${n}">${q[2].map((o,k)=>`<option value="${k}">${esc(i()?q[3][k]:o)}</option>`).join('')}</select>`).join('')}<p><button class="btn" onclick="showExp()">${i()?'सुझाव देखें':'Show ideas'}</button></p><div id="exp" aria-live="polite"></div></div>`}
+function showExp(){const c=+q0.value,f=+q1.value,d=+q2.value;let a=[];
+const m={0:["Science/Engineering: B.Tech, BCA, diploma in computer or electronics","विज्ञान/इंजीनियरिंग: B.Tech, BCA, कंप्यूटर या इलेक्ट्रॉनिक्स डिप्लोमा"],1:["Commerce: B.Com, BBA, CA/CS/CMA","कॉमर्स: B.Com, BBA, CA/CS/CMA"],2:["Arts/Humanities: BA, teaching, journalism, social work, design","कला/मानविकी: BA, शिक्षण, पत्रकारिता, समाज कार्य, डिज़ाइन"],3:["Government paths: SSC, banking, railway and NDA exam preparation along with a degree","सरकारी रास्ते: डिग्री के साथ SSC, बैंक, रेलवे और NDA की तैयारी"]};
+const m10={0:["Science stream, or Polytechnic diploma in computer/electronics, or ITI","विज्ञान स्ट्रीम, या कंप्यूटर/इलेक्ट्रॉनिक्स पॉलिटेक्निक डिप्लोमा, या ITI"],1:["Commerce stream","कॉमर्स स्ट्रीम"],2:["Arts/Humanities stream","कला/मानविकी स्ट्रीम"],3:["Arts or any stream, then start competitive exam preparation","कला या कोई भी स्ट्रीम, फिर प्रतियोगी परीक्षा की तैयारी"]};
+a.push(t((c?m:m10)[f]));
+a.push(i()?(d?'डिप्लोमा या स्किल कोर्स: जल्दी नौकरी की ओर ले जा सकता है, बाद में डिग्री भी संभव।':'डिग्री: लंबी पढ़ाई, ज़्यादा विकल्प।'):(d?'Diploma / skill course: can lead to work sooner, with degree options later.':'Degree: longer study, more options later.'));
+exp.innerHTML=`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+function career(){return`${back()}<h1>${t(T.cards.career)}</h1>${disc()}${roadmap()}<h2>${i()?'10वीं और 12वीं के बाद':'After Class 10 and 12'}</h2>${COURSES.map(c=>`<details><summary>${esc(t([c[0],c[1]]))}</summary><p>${esc(i()?c[3]:c[2])}</p></details>`).join('')}
+<h2>${i()?'सरकारी और प्रतियोगी परीक्षाएँ':'Government and entrance exams'}</h2>${EXAMS.map(e=>`<div class="box"><h3>${e[0]}</h3><p>${esc(i()?e[2]:e[1])}</p>${ext(e[3],t(T.visit))}</div>`).join('')}${explorer()}`}
+function scholar(){return`${back()}<h1>${t(T.cards.scholar)}</h1>${disc()}
+<h2>${i()?'क्या मेरे लिए कोई योजना हो सकती है?':'Which portals may suit me?'}</h2><div class="box"><label for="lv">${i()?'अभी की पढ़ाई':'Current level'}</label><select id="lv"><option value="school">${i()?'स्कूल (कक्षा 9–12)':'School (Classes 9–12)'}</option><option value="college">${i()?'कॉलेज / डिप्लोमा':'College / diploma'}</option></select>
+<label for="st">${i()?'राज्य':'State'}</label><select id="st"><option value="raj">Rajasthan</option><option value="oth">${i()?'अन्य':'Other'}</option></select>
+<label for="ic">${i()?'पारिवारिक वार्षिक आय':'Family yearly income'}</label><select id="ic"><option>${i()?'कम / पता नहीं':'Low / not sure'}</option><option>${i()?'मध्यम':'Medium'}</option><option>${i()?'ज़्यादा':'High'}</option></select>
+<label for="cg">${i()?'श्रेणी (वैकल्पिक)':'Category (optional)'}</label><select id="cg"><option>${i()?'बताना नहीं चाहता/चाहती':'Prefer not to say'}</option><option>SC</option><option>ST</option><option>OBC</option><option>EWS</option><option>${i()?'सामान्य':'General'}</option></select>
+<p><button class="btn" onclick="chk()">${i()?'देखें':'Show portals'}</button></p><div id="res" aria-live="polite"></div></div>
+<h2>${i()?'मुख्य पोर्टल':'Main portals'}</h2>${SCH.map(s=>card(s)).join('')}`}
+function card(s){return`<div class="box"><h3>${esc(t([s[0],s[1]]))}</h3><p class="sub">${esc(s[2])}</p><p>${esc(i()?s[4]:s[3])}</p>${ext(s[5],t(T.visit))}</div>`}
+function chk(){const lv=document.getElementById('lv').value,st=document.getElementById('st').value;
+let r=SCH.filter(s=>s[6].includes(lv)&&(st=='raj'||s[0].indexOf('Rajasthan')<0));
+res.innerHTML=`<p>${i()?'ये पोर्टल आपके लिए उपयोगी हो सकते हैं:':'Portals that may suit you:'}</p>`+r.map(s=>`<div class="box"><h3>${esc(t([s[0],s[1]]))}</h3>${ext(s[5],t(T.visit))}</div>`).join('')}
+function resources(){return`${back()}<h1>${t(T.cards.res)}</h1>${RES.map(r=>`<div class="box"><h3>${r[0]}</h3><p>${esc(i()?r[2]:r[1])}</p><p><span class="tag">${i()?'किसके लिए':'For'}: ${esc(i()?r[4]:r[3])}</span><span class="tag">${i()?'पढ़ना मुफ्त':'Free to use'}</span></p>${ext(r[5],t(T.visitL))}</div>`).join('')}`}
+function schemes(){return`${back()}<h1>${t(T.cards.schemes)}</h1>${disc()}<div class="box"><h3>${i()?'योजना और छात्रवृत्ति में अंतर':'Scheme vs scholarship'}</h3><p>${i()?'छात्रवृत्ति विद्यार्थी को पढ़ाई के लिए आर्थिक मदद देती है। शिक्षा योजना बड़ा कार्यक्रम है, जैसे डिजिटल सामग्री, मुफ्त किताबें या स्किल प्रशिक्षण।':'A scholarship gives a student money for studies. An education scheme is a wider programme, like digital content, free books or skill training.'}</p></div>${RES.filter(r=>/DIKSHA|SWAYAM|NCS|e-Pathshala/.test(r[0])).map(r=>`<div class="box"><h3>${r[0]}</h3><p>${esc(i()?r[2]:r[1])}</p>${ext(r[5],t(T.visit))}</div>`).join('')}${SCH.slice(0,2).map(card).join('')}`}
+function safety(){return`${back()}<h1>${t(T.cards.safety)}</h1><p class="note"><b>Stay Safe Online – ऑनलाइन सुरक्षित रहें:</b> ${i()?'OTP, पासवर्ड या बैंक जानकारी किसी को न दें। कोई सरकारी योजना पैसे लेकर आवेदन नहीं करवाती।':'Never share OTPs, passwords or bank details. Do not pay anyone to apply for a scholarship on official portals.'}</p>${SAFE.map(s=>`<details><summary>${esc(t([s[0],s[1]]))}</summary><ol>${s[i()?3:2].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}`}
+function parents(){return`${back()}<h1>${t(T.cards.parents)}</h1>${PAR.map(p=>`<div class="box"><h3>${esc(t([p[0],p[1]]))}</h3><p>${esc(i()?p[3]:p[2])}</p></div>`).join('')}`}
+function search(q){q=q.toLowerCase();const hits=[];const add=(n,tx,h)=>{if((n+' '+tx).toLowerCase().includes(q))hits.push(`<a class="tile" href="#${h}"><h3>${esc(n)}</h3><div class="sub">${esc(tx).slice(0,110)}</div></a>`)};
+COURSES.forEach(c=>add(t([c[0],c[1]]),i()?c[3]:c[2],'career'));EXAMS.forEach(e=>add(e[0],i()?e[2]:e[1],'career'));SCH.forEach(s=>add(t([s[0],s[1]]),i()?s[4]:s[3],'scholar'));RES.forEach(r=>add(r[0],i()?r[2]:r[1],'res'));SAFE.forEach(s=>add(t([s[0],s[1]]),'','safety'));
+if(/scholar|छात्र/.test(q))hits.push(`<a class="tile" href="#scholar"><h3>${t(T.cards.scholar)}</h3></a>`);
+return`${back()}<h1>“${esc(q)}”</h1>${hits.length?`<div class="grid">${hits.join('')}</div>`:`<p class="box">${t(T.none)}</p>`}`}
+function render(){const h=decodeURIComponent(location.hash.slice(1)||'home');let v;
+if(h.startsWith('search-'))v=search(h.slice(7));else v=({home,career,scholar,res:resources,courses:career,schemes,safety,parents,slides,quiz,docs})[h]?.()||home();
+app.innerHTML=v+bar(h);navUp(h);document.documentElement.lang=i()?'hi':'en';
+document.getElementById('b-en').setAttribute('aria-pressed',!i());document.getElementById('b-hi').setAttribute('aria-pressed',!!i());
+document.getElementById('foot').innerHTML=`<p>${t(T.tag)}</p>`;window.scrollTo(0,0)}
+function setL(l){L=l;try{localStorage.setItem('ss-lang',l)}catch(e){}render()}
+document.getElementById('b-en').onclick=()=>setL('en');document.getElementById('b-hi').onclick=()=>setL('hi');
+addEventListener('hashchange',render);
+function net(){const o=document.getElementById('off');o.textContent=t(T.off);o.style.display=navigator.onLine?'none':'block'}
+addEventListener('online',net);addEventListener('offline',net);net();render();
+</script></body></html>
